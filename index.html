@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Gains</title>
+
+ <link rel="icon" type="image/jpeg" href="solaa.jpg">
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+body { background-color:#0a0a0a; color:#fff; font-family:'Press Start 2P',monospace; margin:0; padding:0; text-align:center; overflow-x:hidden; display:flex; flex-direction:column; min-height:100vh; }
+.bg-animation { position:fixed; inset:0; overflow:hidden; z-index:-1; }
+.blob { position:absolute; border-radius:50%; filter:blur(120px); opacity:0.5; animation: float 18s infinite ease-in-out, hueShift 12s infinite linear; }
+.blob:nth-child(1) { width:400px; height:400px; background:#ad8fff; top:-100px; left:-100px; }
+.blob:nth-child(2) { width:350px; height:350px; background:#ad8fff; bottom:-80px; right:-120px; animation-delay:4s; }
+.blob:nth-child(3) { width:500px; height:500px; background:#ad8fff; top:50%; left:50%; transform:translate(-50%, -50%); animation-delay:8s; }
+@keyframes float {0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-40px) scale(1.1);} }
+@keyframes hueShift {0%{filter:hue-rotate(0deg) blur(120px);}100%{filter:hue-rotate(360deg) blur(120px);} }
+.glow { text-shadow:0 0 4px #2f9bff,0 0 10px #ba5ae7; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:12px 5%; font-size:12px; background:rgba(0,0,0,0.4); backdrop-filter:blur(6px); border-bottom:1px solid rgba(0,255,85,0.2); }
+nav a { color:white; text-decoration:none; margin:0 8px; transition:all 0.25s ease; }
+nav a:hover { color:#ad8fff; text-shadow:0 0 6px #ad8fff; }
+.icon-cart { width:24px; cursor:pointer; display:inline-block; vertical-align:middle; }
+.dropdown { position:relative; display:inline-block; }
+.dropbtn { background:none; border:none; color:white; font-family:inherit; font-size:inherit; cursor:pointer; }
+.dropbtn:hover { color:#a595ff; text-shadow:0 0 6px #c39eff; }
+.dropdown-content { display:none; position:absolute; background:rgba(0,0,0,0.85); border:1px solid #ad8fff; border-radius:12px; min-width:160px; padding:6px; backdrop-filter:blur(6px); z-index:99999; }
+.dropdown-content button { background:none; border:1px solid #ad8fff; border-radius:8px; color:white; padding:6px 10px; width:100%; font-family:inherit; font-size:10px; cursor:pointer; text-align:left; margin-bottom:4px; transition:all 0.3s ease; }
+.dropdown-content button:hover { background:rgba(152,97,255,0.15); box-shadow:0 0 6px #ad8fff; }
+.dropdown.show .dropdown-content { display:block; }
+.team { margin-top:40px; }
+.team-members { display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:25px; }
+.member { border:1px solid #ad8fff; border-radius:16px; padding:14px; width:200px; transition:all 0.3s ease; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); }
+.member:hover { transform:translateY(-4px) scale(1.03); box-shadow:0 0 14px #ad8fff; }
+.quote { font-size:8px; opacity:0.8; }
+.addCart { background:linear-gradient(135deg,#6b2fff,#c39eff); color:#fff; padding:8px 14px; border-radius:16px; border:2px solid #ad8fff; margin-top:12px; font-family:'Press Start 2P',monospace; font-size:10px; cursor:pointer; text-shadow:0 0 4px #fff,0 0 6px #ad8fff; transition:all 0.3s ease; }
+.addCart:hover { transform:scale(1.05); box-shadow:0 0 12px #ad8fff,0 0 24px #c39eff; }
+.price { font-size:10px; margin-top:6px; }
+.original-price { text-decoration:line-through; color:#ff6b6b; font-size:8px; margin-right:4px; }
+.sale-price { color:#ad8fff; font-weight:bold; font-size:10px; }
+.cart-panel { position:fixed; top:60px; right:20px; width:250px; background:rgba(20,10,40,0.95); border:1px solid #ad8fff; border-radius:12px; padding:10px; display:none; z-index:10000; box-shadow:0 0 15px #ad8fff; font-size:10px; max-height:70vh; overflow-y:auto; }
+.cart-panel h3 { margin:0 0 8px; color:#ad8fff; font-size:10px; }
+.cart-item { display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed #ad8fff; padding:4px 0; }
+.cart-item button { background:none; border:1px solid #ad8fff; color:#fff; font-size:8px; padding:2px 4px; border-radius:6px; cursor:pointer; }
+.cart-total { margin-top:8px; font-size:9px; color:#fff; }
+.checkout-btn { margin-top:10px; background-color:#ad8fff; color:black; border:none; padding:6px 12px; border-radius:12px; font-family:'Press Start 2P',monospace; cursor:pointer; font-size:10px; }
+.checkout-btn:disabled { background:gray; cursor:not-allowed; opacity:0.5; }
+.modal-bg { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(6px); z-index:10001; justify-content:center; align-items:center; }
+.modal { background:rgba(20,10,40,0.95); border:1px solid #ad8fff; border-radius:12px; padding:20px; width:300px; text-align:center; color:#fff; position:relative; }
+.modal select { background:rgba(0,0,0,0.6); color:#fff; border:1px solid #ad8fff; border-radius:8px; font-family:'Press Start 2P',monospace; font-size:10px; padding:6px; width:90%; margin-bottom:10px; }
+.modal button { background-color:#ad8fff; color:black; border:none; padding:6px 12px; border-radius:12px; font-family:'Press Start 2P',monospace; cursor:pointer; font-size:10px; margin-top:6px; }
+.modal button:disabled { background:gray; cursor:not-allowed; }
+.modal .deposit-address { margin-top:8px; font-size:9px; word-break:break-all; }
+.modal .close-btn { position:absolute; top:10px; right:14px; cursor:pointer; font-size:12px; color:#ad8fff; }
+.jew { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); }
+
+/* New: centered full-row promo video */
+.promo-video-flex { flex: 1 0 100%; display:flex; justify-content:center; align-items:center; }
+.promo-frame { width:min(92vw, 720px); aspect-ratio:16/9; border:2px solid #ad8fff; border-radius:12px; box-shadow:0 0 12px #ad8fff, 0 0 24px #c39eff; overflow:hidden; background:rgba(0,0,0,0.6); }
+.promo-frame iframe { width:100%; height:100%; display:block; border:0; }
+</style>
+</head>
+<body>
+
+<div class="bg-animation">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+
+<nav>
+    <div class="glow">SolanaGains Community</div>
+
+    <div class="jew">
+        <a href="#">HOME</a>
+        <div class="dropdown">
+            <button class="dropbtn">APPS ▼</button>
+            <div class="dropdown-content">
+                <button>BruteForceTool</button>
+                <button>HydraNotify V2</button>
+                <button>LiquidityPool</button>
+            </div>
+        </div>
+        <a href="#">MISC ▼</a>
+    </div>
+
+    <div class="icon-cart-wrapper" style="position: relative; display: inline-block;">
+        <svg class="icon-cart" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
+        </svg>
+        <span class="billy" style="position: absolute; top: -8px; right: -8px; background: #ad8fff; color: black; font-size: 10px; padding: 2px 5px; border-radius: 50%;">0</span>
+    </div>
+</nav>
+
+<div class="team">
+    <h2 class="glow">Solana Gains!</h2>
+    <div class="text-[#ad8fff]">Total Mined: $3,841,502.86</div>
+
+    <div class="team-members">
+
+        <div class="member">
+            <h3>SolanaGains</h3>
+            <p>Hydra.Tool</p>
+            <p class="quote">Project Hydra V3 Crypto NFC Trading, plan your trades with percision. Stay on top of the market with our advanced tech.</p>
+            <div class="price">
+                <span class="original-price">$19.99</span>
+                <span class="sale-price">$11.49</span>
+            </div>
+            <button class="addCart hydra">Add To Cart</button>
+        </div>
+
+        <div class="member">
+            <h3>SolanaGains</h3>
+            <div class="dropdown">
+                <button class="dropbtn brute-btn">BruteForce V3 ▼</button>
+                <div class="dropdown-content">
+                    <button class="brute-option" data-version="BruteForce V3" data-original="499" data-sale="349.99">BruteForce V3</button>
+                    <button class="brute-option" data-version="BruteForce V2.6" data-original="249" data-sale="149.99">BruteForce V2.6</button>
+                </div>
+            </div>
+            <p class="quote">"The future of mining holds speeds beyond your comprehension."</p>
+            <div class="price">
+                <span class="original-price" id="originalPrice">$499</span>
+                <span class="sale-price" id="salePrice">$349.99</span>
+            </div>
+            <button class="addCart brute">Add To Cart</button>
+        </div>
+
+        <div class="member">
+            <h3>SolanaGains</h3>
+            <p>Liquidity Bot</p>
+            <p class="quote">Liquidity Bot V2 Instant Buy/Sell based off curent market trends.</p>
+            <div class="price">
+                <span class="original-price">$99.99</span>
+                <span class="sale-price">$49.99</span>
+            </div>
+            <button class="addCart liquidity">Add To Cart</button>
+        </div>
+
+        <!-- Centered BruteForce V3 promo video AFTER the three product boxes -->
+        <div class="promo-video-flex">
+            <div class="promo-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/891xQQqChBk"
+                    title="Brute Force V3 Promo"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="cart-panel" id="cartPanel">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal"></div>
+    <button class="checkout-btn" id="checkoutTrigger" disabled>Checkout</button>
+</div>
+
+<div class="modal-bg" id="modalBg">
+    <div class="modal">
+        <div class="close-btn" id="closeModal">X</div>
+        <h3>Select Currency</h3>
+        <select id="modalCurrency">
+            <option value="BTC">Bitcoin (BTC)</option>
+            <option value="SOL">Solana (SOL)</option>
+            <option value="XRP">XRP</option>
+            <option value="ETH">Ethereum (ETH)</option>
+            <option value="USDT">Tether (USDT)</option>
+        </select>
+        <button id="confirmCurrency">Generate Deposit Address</button>
+        <div class="deposit-address" id="modalDeposit"></div>
+        <!-- NEW: Copy button (disabled until address is generated) -->
+        <button id="copyAddressBtn" disabled>Copy Address</button>
+        <button id="downloadBtn" disabled>Download</button>
+    </div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+let selectedVersion = "BruteForce V3";
+let selectedOriginal = 499;
+let selectedSale = 349.99;
+
+function updateCartCount() { document.querySelector('.billy').textContent = cart.length; }
+function saveCart() { localStorage.setItem("cart", JSON.stringify(cart)); }
+function renderCart() {
+    const cartItemsDiv = document.getElementById("cartItems");
+    const totalDiv = document.getElementById("cartTotal");
+    cartItemsDiv.innerHTML = "";
+    if(cart.length === 0){ cartItemsDiv.innerHTML="<i>Your cart is empty</i>"; totalDiv.textContent=""; }
+    else {
+        let total=0;
+        cart.forEach((item,index)=>{
+            total+=item.sale;
+            const div=document.createElement("div");
+            div.className="cart-item";
+            div.innerHTML=`${item.name} - $${item.sale} <button onclick="removeFromCart(${index})">X</button>`;
+            cartItemsDiv.appendChild(div);
+        });
+        totalDiv.textContent="Total: $"+total.toFixed(2);
+    }
+    document.getElementById("checkoutTrigger").disabled = cart.length === 0;
+}
+
+function removeFromCart(index){ cart.splice(index,1); saveCart(); updateCartCount(); renderCart(); }
+
+document.querySelectorAll('.brute-option').forEach(option=>{
+    option.addEventListener('click',function(){
+        selectedVersion=this.dataset.version;
+        selectedOriginal=parseFloat(this.dataset.original);
+        selectedSale=parseFloat(this.dataset.sale);
+        document.querySelector('.brute-btn').textContent=selectedVersion+' ▼';
+        document.getElementById('originalPrice').textContent='$'+selectedOriginal;
+        document.getElementById('salePrice').textContent='$'+selectedSale;
+        this.closest('.dropdown').classList.remove('show');
+    });
+});
+
+document.querySelector('.addCart.brute').addEventListener('click',function(){
+    cart.push({name:selectedVersion, original:selectedOriginal, sale:selectedSale});
+    saveCart(); updateCartCount(); renderCart();
+});
+document.querySelector('.addCart.hydra').addEventListener('click',function(){
+    cart.push({name:"Hydra Tool", original:19.99, sale:11.49});
+    saveCart(); updateCartCount(); renderCart();
+});
+document.querySelector('.addCart.liquidity').addEventListener('click',function(){
+    cart.push({name:"Liquidity Bot", original:99.99, sale:49.99});
+    saveCart(); updateCartCount(); renderCart();
+});
+
+document.querySelector('.icon-cart').addEventListener('click',function(){
+    const panel=document.getElementById("cartPanel");
+    panel.style.display = panel.style.display==="block" ? "none":"block";
+    renderCart();
+});
+
+document.querySelectorAll('.dropbtn').forEach(btn=>{
+    btn.addEventListener('click',function(event){ event.stopPropagation(); this.parentElement.classList.toggle('show'); });
+});
+document.addEventListener('click',function(){ document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('show')); });
+
+const modalBg=document.getElementById("modalBg");
+const checkoutTrigger=document.getElementById("checkoutTrigger");
+const closeModal=document.getElementById("closeModal");
+const confirmCurrency=document.getElementById("confirmCurrency");
+const modalDeposit=document.getElementById("modalDeposit");
+const downloadBtn=document.getElementById("downloadBtn");
+const copyAddressBtn=document.getElementById("copyAddressBtn");
+
+checkoutTrigger.addEventListener("click",()=>{
+    if(cart.length === 0) return; // safety
+    modalBg.style.display="flex";
+    modalDeposit.textContent="";
+    downloadBtn.disabled = true;
+    copyAddressBtn.disabled = true;
+    copyAddressBtn.textContent = "Copy Address";
+});
+
+closeModal.addEventListener("click",()=>{ modalBg.style.display="none"; });
+
+confirmCurrency.addEventListener("click", () => {
+    const currency = document.getElementById("modalCurrency").value;
+    const addresses = {
+        BTC: "bc1qhrtq2tcwts906322u6kkaxcm9skukdqgljfswa",
+        SOL: "9WE5Lhx8hpsKph4xxmR7j3Gj7zp7MrmtZAM7UAQxeM5X",
+        XRP: "Your deposit address: rfqwhwg6Marp66pnxHAVN2NGfdj8QqTimL",
+        ETH: "0x95Ba6617b421523Afb7A817D92c186183E4A00A6",
+        USDT: "0x95Ba6617b421523Afb7A817D92c186183E4A00A6"
+    };
+    const address = addresses[currency] || "N/A";
+    // Put the raw address in a span so we can copy just the address
+    modalDeposit.innerHTML = ` <span id="depositOnly">${address}</span>`;
+    downloadBtn.disabled = true;
+    copyAddressBtn.disabled = (address === "N/A");
+});
+
+// Copy-to-clipboard handler
+copyAddressBtn.addEventListener("click", async () => {
+    const addrSpan = document.getElementById("depositOnly");
+    if (!addrSpan) return;
+    const text = addrSpan.textContent.trim();
+    try {
+        await navigator.clipboard.writeText(text);
+        copyAddressBtn.textContent = "Copied!";
+        setTimeout(()=> copyAddressBtn.textContent = "Copy Address", 1200);
+    } catch (e) {
+        // Fallback: select the text in a temporary textarea
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch {}
+        document.body.removeChild(ta);
+        copyAddressBtn.textContent = "Copied!";
+        setTimeout(()=> copyAddressBtn.textContent = "Copy Address", 1200);
+    }
+});
+
+updateCartCount();
+renderCart();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+    .footer {
+        padding-top: 15px;
+    }
+</style>
+
+
+
+
+
+
+
+
+
+
+<footer class="footer">
+    <div class="footer-copy">© 2021-2025, Stake.Trade</div>
+</footer>
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sol Slugs</title>
+
+<!-- Pixel-style font -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* Global Layout */
+body {
+    background-color: #0a0a0a;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Animated background blobs */
+.bg-animation {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.5;
+    animation: float 18s infinite ease-in-out, hueShift 12s infinite linear;
+}
+.blob:nth-child(1) { width: 400px; height: 400px; background: #ad8fff; top: -100px; left: -100px; }
+.blob:nth-child(2) { width: 350px; height: 350px; background: #ad8fff; bottom: -80px; right: -120px; animation-delay: 4s; }
+.blob:nth-child(3) { width: 500px; height: 500px; background: #ad8fff; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 8s; }
+
+@keyframes float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-40px) scale(1.1); } }
+@keyframes hueShift { 0% { filter: hue-rotate(0deg) blur(120px); } 100% { filter: hue-rotate(360deg) blur(120px); } }
+
+.glow { text-shadow: 0 0 4px #2f9bff, 0 0 10px #ba5ae7; }
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    font-size: 12px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(0,255,85,0.2);
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 8px;
+    transition: all 0.25s ease;
+}
+nav a:hover {
+    color: #ad8fff;
+    text-shadow: 0 0 6px #ad8fff;
+}
+.connect-wallet {
+    background: none;
+    border: 1px solid #8379bd;
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+.connect-wallet:hover {
+    box-shadow: 0 0 12px #ad8fff;
+    background: rgba(71, 20, 255, 0.08);
+}
+
+/* DROPDOWN */
+.dropdown { position: relative; display: inline-block; }
+.dropbtn { background: none; border: none; color: white; font-family: inherit; font-size: inherit; cursor: pointer; }
+.dropbtn:hover { color: #a595ff; text-shadow: 0 0 6px #c39eff; }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: rgba(0,0,0,0.85);
+    border: 1px solid #ad8fff;
+    border-radius: 12px;
+    min-width: 160px;
+    padding: 6px;
+    backdrop-filter: blur(6px);
+    z-index: 99999;
+}
+.dropdown-content button {
+    background: none;
+    border: 1px solid #ad8fff;
+    border-radius: 8px;
+    color: white;
+    padding: 6px 10px;
+    width: 100%;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 4px;
+    transition: all 0.3s ease;
+}
+.dropdown-content button:hover {
+    background: rgba(152, 97, 255, 0.15);
+    box-shadow: 0 0 6px #ad8fff;
+}
+.dropdown.show .dropdown-content { display: block; }
+
+/* STATS */
+.stats-box {
+    border: 1px solid #908bdb;
+    border-radius: 20px;
+    padding: 24px;
+    margin: 20px auto;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+}
+
+/* TEAM SECTION */
+.team {
+    margin-top: 40px;
+}
+.team-members {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+.member {
+    border: 1px solid #ad8fff;
+    border-radius: 16px;
+    padding: 14px;
+    width: 200px;
+    transition: all 0.3s ease;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+}
+.member:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 0 14px #ad8fff;
+}
+.quote { font-size: 8px; opacity: 0.8; }
+
+/* FOOTER */
+.footer {
+    margin-top: auto;
+    padding: 20px;
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    border-top: 1px solid rgba(153, 98, 255, 0.15);
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+}
+.footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    margin: 0 8px;
+    transition: all 0.3s ease;
+}
+.footer-links a:hover {
+    color: #ad8fff;
+    text-shadow: 0 0 6px #ad8fff;
+}
+.member .dropdown {
+    position: relative;
+    display: block;
+}
+.member .dropdown-content {
+    left: 0;
+    top: 110%;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-animation">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="glow">SolanaGains Community  APPS / Scripts</div>
+    <div>
+        <a href="#">HOME</a>
+        <div class="dropdown">
+            <button class="dropbtn">APPS ▼</button>
+            <div class="dropdown-content">
+                <button>BruteForceTool</button>
+                <button>HydraNotify V2</button>
+                <button>LiquidityPool</button>
+            </div>
+        </div>
+        <a href="#">MISC ▼</a>
+    </div>
+    <button class="connect-wallet"><span style="color:rgb(185, 142, 255);">●</span> CONNECT WALLET</button>
+</nav>
+
+<!-- STATS -->
+
+
+<!-- TEAM / APPS -->
+<div class="team">
+    <h2 class="glow">Solana Gains!</h2>
+    <div class="text-[#ad8fff]">Total Mined: $3,841,502.86</div>
+    <div class="team-members">
+        <div class="member">
+    <h3>SolanaGains</h3>
+    <div class="dropdown">
+        <button class="dropbtn brute-btn">BruteForce V3 ▼</button>
+        <div class="dropdown-content">
+            <button class="brute-option" data-version=" BruteForce V3.0">SolanaGains BruteForce V3.0</button>
+            <button class="brute-option" data-version="BruteForce V2.6">SolanaGains BruteForce V2.6</button>
+        </div>
+    </div>
+    <p class="quote">"The future of mining holds speeds beyond your comprehension."</p>
+</div>
+
+        <div class="member">
+            <h3>SolanaGains</h3><p>Hydra.Tool</p>
+            <p class="quote">Project Hydra V3 Crypto NFC Trading</p>
+        </div>
+        <div class="member">
+            <h3>SolanaGains</h3><p>Liquidity Bot</p>
+            <p class="quote">Liquidity Bot V2 Instant Buy/Sell</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">Conditions of Use</a> |
+        <a href="#">Privacy Notice</a> |
+        <a href="#">Secure Trade Data Privacy</a>
+    </div>
+    <div class="footer-copy">© 2021-2025, Stake.Trade</div>
+</footer>
+
+<script>
+// Dropdown toggle
+document.querySelector('.dropbtn').addEventListener('click', function (event) {
+    event.stopPropagation();
+    document.querySelector('.dropdown').classList.toggle('show');
+});
+document.addEventListener('click', function () {
+    document.querySelector('.dropdown').classList.remove('show');
+});
+
+// Toggle dropdown for BruteForce.ap inside card
+document.querySelector('.brute-btn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    this.parentElement.classList.toggle('show');
+});
+
+// Handle selection
+document.querySelectorAll('.brute-option').forEach(option => {
+    option.addEventListener('click', function (e) {
+        const newText = this.getAttribute('data-version');
+        document.querySelector('.brute-btn').textContent = newText + ' ▼';
+        this.closest('.dropdown').classList.remove('show');
+    });
+});
+
+// Close dropdown if clicked outside
+document.addEventListener('click', function () {
+    document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('show'));
+});
+
+
+</script>
+
+</body>
+</html>
